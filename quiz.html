@@ -1550,9 +1550,11 @@ Nhập mô tả lỗi (VD: Sai đáp án, lỗi chính tả...):`, "text");
         else if (ch === '"') { inQuotes = !inQuotes; }
         else if (ch === ',' && !inQuotes) { row.push(cur.trim()); cur = ""; }
         else if ((ch === '
-' || (ch === '' && next === '
+' || (ch === '
+' && next === '
 ')) && !inQuotes) {
-          if (ch === '') i++;
+          if (ch === '
+') i++;
           row.push(cur.trim());
           if (row.some(cell => cell !== "")) rows.push(row);
           row = []; cur = "";
